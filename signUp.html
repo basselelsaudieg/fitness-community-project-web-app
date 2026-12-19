@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>The gym login</title>
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+
+    <div class="center">
+        <h1>SignUp</h1>
+        <form>
+            <div class="txt_field">
+                <input type="email" id="email" required>
+                <span></span>
+                <label>Username</label>
+            </div>
+            <div class="txt_field">
+                <input type="password" id="password" required>
+                <span></span>
+                <label>Password</label>
+            </div>
+            <input class="btn" id="login" type="submit" value="Create Account">
+        
+        </form>
+
+    </div>
+    <div id="snackbar">Wrong email or password</div>
+    <div class="row justify-content-center">
+    <div class="spinner-border" id="spin" style="width: 3rem; height: 3rem; margin-top: 35%;" role="status" hidden>
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    </div>
+</body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+      import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAtxF5jprHiEVullCJ5gA63mMNpM2h9W7Y",
+    authDomain: "gymmanagment-fb907.firebaseapp.com",
+    projectId: "gymmanagment-fb907",
+    storageBucket: "gymmanagment-fb907.appspot.com",
+    messagingSenderId: "817412469296",
+    appId: "1:817412469296:web:425a970bb6f6080688b3f5",
+    measurementId: "G-LF1FLB067V"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+    const auth = getAuth();
+    function myFunction() {
+    var x = document.getElementById("snackbar");
+    x.className = "show";
+    setTimeout(function () { x.className = x.className.replace("show", ""); }, 3000);
+}
+
+
+
+
+
+
+
+document.getElementById("login").addEventListener("click", async (e) => {
+    e.preventDefault(); // Prevent form submission
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    
+        
+        document.getElementById("spin").removeAttribute("hidden");
+        createUserWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+        const user = userCredential.user;
+         window.location.href='./index.html'   
+         
+    }) .catch((error) => {
+                const errorMessage = error.message;
+                myFunction();
+                document.getElementById("spin").setAttribute("hidden", "true");
+            });
+});
+
+</script>
+<script src="./js/bootstrap.js"></script>
+<script src="./JS/script.js"></script> 
+
+
+
+</html>
+
+
+
+
