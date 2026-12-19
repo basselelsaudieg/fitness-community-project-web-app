@@ -1,0 +1,53 @@
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+config.local.*
+secrets.*
+
+# Logs
+*.log
+logs/
+
+# Dependencies (uncomment only if appropriate for your stack)
+# node_modules/
+# vendor/
+
+# Build output / generated files
+dist/
+build/
+coverage/
+.cache/
+tmp/
+temp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Database local files (adjust for your database engine)
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives and large local packages
+*.rar
+*.7z
+*.zip
+
+# Uploads and local runtime data (adjust to project needs)
+uploads/
+storage/
